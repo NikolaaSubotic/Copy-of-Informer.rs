@@ -1,32 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300&display=swap');
+:root {
+    --brand-red: #e6272a;
+    --bg-soft: #f3f5f9;
+    --text-main: #121212;
+    --card-border: #e5e7eb;
+}
 *{
     padding:0px;
     margin:0px;
     box-sizing: border-box;
-    font-family: 'Outfit', sans-serif;}
+    font-family: 'Outfit', sans-serif;
+}
 /* div{
     border: solid black thin;
     
 } */
 body{
-    background-color: white;
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+    line-height: 1.45;
 }
 
 .container{
    display: flex;
-   width: 80%; 
+   width: min(92%, 1280px);
    margin:0px auto;
    flex-wrap: wrap;
+   gap: 12px;
 }
 .header{
-    height: 80px;
-    background-color: #e6272a;
+    min-height: 80px;
+    background-color: var(--brand-red);
     display: flex;
     flex-basis: 100%;
     justify-content: space-between;
     position: relative;
-    /* flex-wrap: wrap; */
-    
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 24px rgba(230, 39, 42, 0.2);
 }
 
 .header i {
@@ -35,6 +45,14 @@ body{
 
 .logo{
     flex-basis: 20%;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+}
+
+.logo img {
+    max-width: 100%;
+    max-height: 58px;
 }
 .navigacioni_meni{
     display: flex;
@@ -57,8 +75,10 @@ body{
     top: 75px;
     left: 0;
     width: 100%;
-    height: 100vh;
-    background: white;
+    height: calc(100vh - 75px);
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
 }
 
 .navigacioni_meni_telefon ul {
@@ -87,7 +107,8 @@ body{
     color: white;
     display: block;
     /* padding: 10px; */
-    font-size: 19px;
+    font-size: 17px;
+    font-weight: 600;
     /* margin-right: 20px; */
 }
 .navigacioni_meni ul li a:hover{
@@ -95,12 +116,25 @@ body{
     text-decoration-line: underline;
     
 }
+
+a {
+    transition: all 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+#telefon:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+}
+
 .centralni_sadrzaj{
     background-color: white;
     padding:10px;
     display: flex;
     justify-content: space-between;
-    /* border:solid black thin; */
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
 }
 .centralni_levo{
     flex-direction: column;
@@ -134,6 +168,7 @@ body{
 } */
 .sport img{
     width: 100%;
+    border-radius: 8px;
 }
 
 .dupla_vest{
@@ -280,6 +315,52 @@ body{
     margin-bottom: 25px;
 }
 
+.velika_vest,
+.dupla_vest,
+.druge_duple_vesti,
+.tri_slike,
+.opet_tri,
+.strip,
+.slika_tekst,
+.kontenjar,
+.kontenjar2,
+.marketing,
+.marketing2,
+.sportisti_vandalizam {
+    gap: 10px;
+}
+
+.dupla_vest > div,
+.druge_duple_vesti > div,
+.tri_slike > div,
+.opet_tri > div,
+.kontenjar > div,
+.kontenjar2 > div,
+.slika_tekst,
+.gore_desno,
+.dole_desno,
+.sportisti,
+.vandalizam {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.dupla_vest img,
+.druge_duple_vesti img,
+.tri_slike img,
+.opet_tri img,
+.slika_tekst img,
+.dve_desno img,
+.kontenjar img,
+.kontenjar2 img,
+.sportisti_vandalizam img,
+.stampano_izdanje img,
+.strip img {
+    border-radius: 8px;
+}
+
 .komentari {
     width: 100%;
     height: 320px;
@@ -296,6 +377,10 @@ body{
 
 .buttons button {
     width: 31%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    cursor: pointer;
 }
 .sportisti_vandalizam{
     display: flex;
@@ -378,11 +463,11 @@ h2{
 }
 .foater{
     height: 80px;
-    background-color: #e6272a;
+    background-color: var(--brand-red);
     width: 100%;
     display: flex;
     justify-content: space-between;
-    
+    border-radius: 10px 10px 0 0;
 }
 .logo2{
     display: flex;
@@ -527,6 +612,14 @@ span{
 i{
     color: white;
 }
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+h1 {
+    margin: 10px 0;
+}
 /* .sport{
     margin-top: 10px;
     margin-bottom: 10px;
@@ -573,9 +666,7 @@ i{
         flex-basis: 50%;
         padding: 5px;
     }
-    *{
-        font-size: 10px;
-    }
+
     .sportisti, .vandalizam{
         flex-basis: 50%;
         padding: 5px;
@@ -647,6 +738,9 @@ i{
         padding: 10px;
         flex-basis: 50%;
     }
+    .navigacioni_meni_telefon a {
+        font-size: 18px;
+    }
     .mogo_texta p{
         font-weight: bold;
     }
@@ -691,6 +785,14 @@ i{
     
     .druga_leva, .druga_desna, .treca, .cetiri, .pet, .sest{
         flex-basis: 50%;
+    }
+
+    .druga_leva, .druga_desna, .treca, .cetiri, .pet, .sest,
+    .leva_vest, .desna_vest,
+    .prva_slika, .druga_slika, .treca_slika,
+    .kontenjar_jedan, .kontenjar_dva, .kontenjar_tri, .kontenjar_cetri,
+    .kont1, .kont2, .kont3 {
+        flex-basis: 100%;
     }
     .tri_slike{
         flex-wrap: wrap;
@@ -743,6 +845,14 @@ i{
         display: flex;
         flex-wrap: wrap;
         flex-basis: 100%;
+    }
+
+    .header i {
+        font-size: 26px;
+    }
+
+    .buttons {
+        gap: 5px;
     }
     
     .druga_leva, .druga_leva,.treca, .cetiri, .pet, .sest{
